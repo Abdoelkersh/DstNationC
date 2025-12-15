@@ -62,7 +62,7 @@ ${formData.message}`)
 
         <div className="grid md:grid-cols-2 gap-6 mb-12">
           <a
-            href="https://wa.me/201016116860"
+            href="https://wa.me/201016168600"
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-4 p-6 bg-black/40 backdrop-blur-sm neon-border rounded-xl hover:bg-black/60 transition-all duration-300 group"
@@ -72,7 +72,7 @@ ${formData.message}`)
             </div>
             <div>
               <p className="text-[#999] text-sm">Phone</p>
-              <p className="text-white font-bold">+20 101 611 6860</p>
+              <p className="text-white font-bold">+20 101 61 68600</p>
             </div>
           </a>
 
