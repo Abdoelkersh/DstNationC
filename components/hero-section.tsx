@@ -7,11 +7,22 @@ export default function HeroSection() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
 
   const images = [
-    "/images/roof-20stage-2002.png",
+    "/images/out1.png",
+    "/images/out2.png",
+    "/images/out3.png",
+    "/images/out4.png",
+    "/images/out5.png",
+    "/images/out6.png",
+    "/images/out8.png",
+    "/images/out9.png",
+    "/images/out10.png",
     "/images/roof-20stage-2001.png",
-    "/images/06.png",
-    "/images/04.png",
-    "/images/roof-2002.png",
+    "/images/roof-20stage-2002.png",
+    "/images/rooftop-food-court-daytime.jpg",
+    "/images/rooftop-food-trucks-colorful.jpg",
+    "/images/rooftop-food-trucks-evening.jpg",
+    "/images/rooftop-food-trucks-sunset.jpg",
+    "/images/rooftop-food-trucks-twilight.jpg",
   ]
 
   useEffect(() => {
@@ -35,7 +46,7 @@ export default function HeroSection() {
         {images.map((img, idx) => (
           <div
             key={idx}
-            className={`absolute inset-0 transition-opacity duration-1000 ${
+            className={`absolute inset-0 transition-opacity duration-750 ${
               idx === currentImageIndex ? "opacity-100" : "opacity-0"
             }`}
             style={{

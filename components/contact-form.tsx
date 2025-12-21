@@ -12,10 +12,14 @@ export default function ContactForm() {
     type: "sponsor",
     message: "",
   })
+
   const [submitted, setSubmitted] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [error, setError] = useState("")
 
-  const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
     const { name, value } = e.target
     setFormData((prev) => ({ ...prev, [name]: value }))
   }
@@ -23,43 +27,63 @@ export default function ContactForm() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     setIsSubmitting(true)
+    setError("")
 
-    const subject = encodeURIComponent(`DstNationC Application - ${formData.type}`)
-    const body = encodeURIComponent(`Full Name: ${formData.name}
-Company: ${formData.company || "N/A"}
-Phone Number: ${formData.phone}
-Email Address: ${formData.email}
-Type of Participation: ${formData.type}
-
-Message:
-${formData.message}`)
-
-    window.location.href = `mailto:info@dstnationc.com?subject=${subject}&body=${body}`
-
-    setSubmitted(true)
-    setIsSubmitting(false)
-
-    setTimeout(() => {
-      setSubmitted(false)
-      setFormData({
-        name: "",
-        company: "",
-        phone: "",
-        email: "",
-        type: "sponsor",
-        message: "",
+    try {
+      const response = await fetch("https://formspree.io/f/xaqwbpql", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          company: formData.company || "N/A",
+          phone: formData.phone,
+          email: formData.email,
+          type: formData.type,
+          message: formData.message,
+        }),
       })
-    }, 3000)
+
+      if (response.ok) {
+        setSubmitted(true)
+
+        setTimeout(() => {
+          setSubmitted(false)
+          setFormData({
+            name: "",
+            company: "",
+            phone: "",
+            email: "",
+            type: "sponsor",
+            message: "",
+          })
+        }, 3000)
+      } else {
+        setError("Something went wrong. Please try again.")
+      }
+    } catch {
+      setError("Network error. Please check your connection.")
+    } finally {
+      setIsSubmitting(false)
+    }
   }
 
   return (
-    <section id="contact-form" className="py-20 md:py-32 px-4 md:px-8 gradient-bg-green">
+    <section
+      id="contact-form"
+      className="py-20 md:py-32 px-4 md:px-8 gradient-bg-green"
+    >
       <div className="max-w-4xl mx-auto">
         <h2 className="text-4xl md:text-6xl font-black text-white mb-4 text-center">
           Get in <span className="text-[#CCF900]">Touch</span>
         </h2>
-        <p className="text-center text-[#CCCCCC] mb-12 text-lg">Tell us about yourself and your collaboration idea</p>
+        <p className="text-center text-[#CCCCCC] mb-12 text-lg">
+          Tell us about yourself and your collaboration idea
+        </p>
 
+        {/* Contact Cards */}
         <div className="grid md:grid-cols-2 gap-6 mb-12">
           <a
             href="https://wa.me/201016168600"
@@ -92,12 +116,21 @@ ${formData.message}`)
           </a>
         </div>
 
+        {/* Success Message */}
         {submitted && (
           <div className="mb-8 p-4 bg-[#CCF900]/20 border border-[#CCF900] rounded-lg text-[#CCF900] text-center font-bold">
             Your application has been successfully submitted.
           </div>
         )}
 
+        {/* Error Message */}
+        {error && (
+          <div className="mb-8 p-4 bg-red-500/20 border border-red-500 rounded-lg text-red-400 text-center font-bold">
+            {error}
+          </div>
+        )}
+
+        {/* Form */}
         <form
           onSubmit={handleSubmit}
           className="space-y-6 neon-border rounded-2xl p-8 md:p-12 bg-black/40 backdrop-blur-sm"
@@ -110,7 +143,7 @@ ${formData.message}`)
               value={formData.name}
               onChange={handleChange}
               required
-              className="w-full px-4 py-3 bg-black/60 border border-[#3A3A3A] rounded-lg text-white placeholder-[#999] focus:border-[#CCF900] focus:outline-none transition-colors"
+              className="w-full px-4 py-3 bg-black/60 border border-[#3A3A3A] rounded-lg text-white placeholder-[#999] focus:border-[#CCF900] focus:outline-none"
             />
             <input
               type="text"
@@ -118,7 +151,7 @@ ${formData.message}`)
               placeholder="Company (Optional)"
               value={formData.company}
               onChange={handleChange}
-              className="w-full px-4 py-3 bg-black/60 border border-[#3A3A3A] rounded-lg text-white placeholder-[#999] focus:border-[#CCF900] focus:outline-none transition-colors"
+              className="w-full px-4 py-3 bg-black/60 border border-[#3A3A3A] rounded-lg text-white placeholder-[#999] focus:border-[#CCF900] focus:outline-none"
             />
           </div>
 
@@ -130,7 +163,7 @@ ${formData.message}`)
               value={formData.phone}
               onChange={handleChange}
               required
-              className="w-full px-4 py-3 bg-black/60 border border-[#3A3A3A] rounded-lg text-white placeholder-[#999] focus:border-[#CCF900] focus:outline-none transition-colors"
+              className="w-full px-4 py-3 bg-black/60 border border-[#3A3A3A] rounded-lg text-white placeholder-[#999] focus:border-[#CCF900] focus:outline-none"
             />
             <input
               type="email"
@@ -139,7 +172,7 @@ ${formData.message}`)
               value={formData.email}
               onChange={handleChange}
               required
-              className="w-full px-4 py-3 bg-black/60 border border-[#3A3A3A] rounded-lg text-white placeholder-[#999] focus:border-[#CCF900] focus:outline-none transition-colors"
+              className="w-full px-4 py-3 bg-black/60 border border-[#3A3A3A] rounded-lg text-white placeholder-[#999] focus:border-[#CCF900] focus:outline-none"
             />
           </div>
 
@@ -147,7 +180,7 @@ ${formData.message}`)
             name="type"
             value={formData.type}
             onChange={handleChange}
-            className="w-full px-4 py-3 bg-black/60 border border-[#3A3A3A] rounded-lg text-white focus:border-[#CCF900] focus:outline-none transition-colors"
+            className="w-full px-4 py-3 bg-black/60 border border-[#3A3A3A] rounded-lg text-white focus:border-[#CCF900] focus:outline-none"
           >
             <option value="sponsor">Sponsor</option>
             <option value="vendor">Vendor</option>
@@ -163,7 +196,7 @@ ${formData.message}`)
             onChange={handleChange}
             rows={5}
             required
-            className="w-full px-4 py-3 bg-black/60 border border-[#3A3A3A] rounded-lg text-white placeholder-[#999] focus:border-[#CCF900] focus:outline-none transition-colors resize-none"
+            className="w-full px-4 py-3 bg-black/60 border border-[#3A3A3A] rounded-lg text-white placeholder-[#999] focus:border-[#CCF900] focus:outline-none resize-none"
           />
 
           <button
@@ -172,7 +205,11 @@ ${formData.message}`)
             className="w-full px-8 py-4 bg-[#CCF900] text-[#1C1C1C] font-bold text-lg rounded-lg hover:shadow-lg hover:shadow-[#CCF900]/50 transition-all duration-300 flex items-center justify-center gap-2 disabled:opacity-50"
           >
             <Send className="w-5 h-5" />
-            {isSubmitting ? "Sending..." : "Apply"}
+            {isSubmitting
+              ? "Sending..."
+              : submitted
+              ? "Sent Successfully ✓"
+              : "Apply"}
           </button>
         </form>
       </div>
